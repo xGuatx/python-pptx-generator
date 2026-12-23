@@ -298,9 +298,9 @@ def add_styled_slide(prs, title, bullets, theme_color):
         height=header_height - Inches(0.4)
     )
     tf = title_box.text_frame
-    tf.text = ""  # on va créer manuellement un paragraphe
+    tf.word_wrap = True
 
-    p = tf.add_paragraph()
+    p = tf.paragraphs[0]
     p.text = title
     p.font.bold = True
     p.font.size = Pt(28)
@@ -314,11 +314,12 @@ def add_styled_slide(prs, title, bullets, theme_color):
         height=slide_height - header_height - Inches(0.5)
     )
     text_frame = content_box.text_frame
+    text_frame.word_wrap = True
 
     # Ajouter chaque bullet
     for i, bullet_text in enumerate(bullets):
-        p = text_frame.add_paragraph()
-        p.text = bullet_text
+        p = text_frame.paragraphs[0] if i == 0 else text_frame.add_paragraph()
+        p.text = "• " + bullet_text
         p.level = 0  # niveau de puce
         p.font.size = Pt(14)
         p.font.color.rgb = RGBColor(0x00, 0x00, 0x00)  # noir

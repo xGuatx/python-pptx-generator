@@ -13,8 +13,10 @@ def add_slide(prs, title, content=None, bullet_points=None):
         content_placeholder.text = content
     
     if bullet_points:
-        for point in bullet_points:
-            p = content_placeholder.text_frame.add_paragraph()
+        text_frame = content_placeholder.text_frame
+        for i, point in enumerate(bullet_points):
+            # Le premier paragraphe existe déjà : le remplir au lieu de laisser une puce vide
+            p = text_frame.paragraphs[0] if i == 0 and not content else text_frame.add_paragraph()
             p.text = point
 
 def generate_presentation():
